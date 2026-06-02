@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎉 Happy Birthday ShadowQueen 👑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ───────────── RESET & BASE ───────────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(ellipse at bottom, #0d0d2b 0%, #1a0a2e 40%, #2d1b4e 70%, #0d0d2b 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* ───────────── FLOATING STARS (CSS only) ───────────── */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite alternate;
+            box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.4);
+        }
+
+        .star:nth-child(odd) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.6);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        /* ───────────── MAIN CARD ───────────── */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.08), rgba(200, 150, 255, 0.12));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 215, 0, 0.25);
+            border-radius: 60px 60px 60px 60px;
+            padding: 50px 40px 60px;
+            max-width: 780px;
+            width: 92%;
+            margin: 30px auto;
+            text-align: center;
+            box-shadow:
+                0 0 60px rgba(255, 215, 0, 0.15),
+                0 0 120px rgba(180, 100, 255, 0.10),
+                inset 0 0 80px rgba(255, 215, 0, 0.05);
+            animation: cardGlow 4s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes cardGlow {
+            0% {
+                box-shadow:
+                    0 0 60px rgba(255, 215, 0, 0.12),
+                    0 0 120px rgba(180, 100, 255, 0.08),
+                    inset 0 0 80px rgba(255, 215, 0, 0.03);
+                border-color: rgba(255, 215, 0, 0.20);
+            }
+            100% {
+                box-shadow:
+                    0 0 80px rgba(255, 215, 0, 0.25),
+                    0 0 160px rgba(180, 100, 255, 0.15),
+                    inset 0 0 100px rgba(255, 215, 0, 0.08);
+                border-color: rgba(255, 215, 0, 0.45);
+            }
+        }
+
+        /* ───────────── CROWN ───────────── */
+        .crown {
+            font-size: 80px;
+            display: block;
+            animation: floatCrown 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.6));
+        }
+
+        @keyframes floatCrown {
+            0%, 100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(2deg);
+            }
+        }
+
+        /* ───────────── TITLE ───────────── */
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 12vw, 5.5rem);
+            color: #ffd700;
+            text-shadow:
+                0 0 20px rgba(255, 215, 0, 0.5),
+                0 0 40px rgba(255, 215, 0, 0.3),
+                0 0 80px rgba(255, 215, 0, 0.15),
+                2px 2px 0 #b8860b;
+            margin: 10px 0 5px;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow:
+                    0 0 20px rgba(255, 215, 0, 0.4),
+                    0 0 40px rgba(255, 215, 0, 0.2),
+                    0 0 80px rgba(255, 215, 0, 0.10),
+                    2px 2px 0 #b8860b;
+            }
+            100% {
+                text-shadow:
+                    0 0 30px rgba(255, 215, 0, 0.7),
+                    0 0 60px rgba(255, 215, 0, 0.4),
+                    0 0 100px rgba(255, 215, 0, 0.2),
+                    2px 2px 0 #b8860b;
+            }
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: #e8d0ff;
+            text-shadow: 0 0 30px rgba(200, 150, 255, 0.4);
+            margin: -5px 0 20px;
+            letter-spacing: 4px;
+        }
+
+        /* ───────────── DIVIDER ───────────── */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .divider-line {
+            height: 2px;
+            flex: 1;
+            max-width: 120px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+        }
+
+        .divider-icon {
+            font-size: 28px;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                filter: brightness(1);
+            }
+            50% {
+                transform: scale(1.3) rotate(15deg);
+                filter: brightness(1.5);
+            }
+        }
+
+        /* ───────────── WISH TEXT ───────────── */
+        .wish {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.9;
+            margin: 15px 0 20px;
+            padding: 0 10px;
+            font-weight: 300;
+        }
+
+        .wish strong {
+            color: #ffd700;
+            font-weight: 600;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .wish .highlight {
+            color: #c084fc;
+            font-weight: 600;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #ffd700;
+            margin-top: 20px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* ───────────── CANDLES ROW ───────────── */
+        .candles-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0 15px;
+            flex-wrap: wrap;
+        }
+
+        .candle {
+            width: 28px;
+            height: 70px;
+            background: linear-gradient(180deg, var(--candle-color), var(--candle-color-dark));
+            border-radius: 5px 5px 10px 10px;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: candleFlicker 2s ease-in-out infinite alternate;
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 22px;
+            background: radial-gradient(ellipse, #ffaa00 0%, #ff6600 40%, transparent 70%);
+            border-radius: 50%;
+            animation: flame 0.8s ease-in-out infinite alternate;
+            box-shadow: 0 0 25px 10px rgba(255, 170, 0, 0.3);
+        }
+
+        .candle::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: radial-gradient(ellipse, #fff8dc 0%, #ffcc00 60%, transparent 100%);
+            border-radius: 50%;
+            animation: flameInner 0.6s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes flame {
+            0% {
+                transform: translateX(-50%) scaleY(1) scaleX(1);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateX(-45%) scaleY(1.3) scaleX(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-55%) scaleY(0.9) scaleX(1.1);
+                opacity: 0.95;
+            }
+        }
+
+        @keyframes flameInner {
+            0% {
+                transform: translateX(-50%) scaleY(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateX(-50%) scaleY(1.6);
+                opacity: 1;
+            }
+        }
+
+        @keyframes candleFlicker {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-2px);
+            }
+        }
+
+        .candle-1 {
+            --candle-color: #ff6b6b;
+            --candle-color-dark: #c0392b;
+        }
+        .candle-2 {
+            --candle-color: #ffd93d;
+            --candle-color-dark: #f0a500;
+        }
+        .candle-3 {
+            --candle-color: #c084fc;
+            --candle-color-dark: #7c3aed;
+        }
+        .candle-4 {
+            --candle-color: #6bcbff;
+            --candle-color-dark: #2b8cbe;
+        }
+        .candle-5 {
+            --candle-color: #ff9a9e;
+            --candle-color-dark: #d63031;
+        }
+
+        /* ───────────── CONFETTI CANVAS ───────────── */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ───────────── FLOATING SPARKLES (glow dots) ───────────── */
+        .sparkle-dots {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sparkle-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 20px 6px rgba(255, 215, 0, 0.3);
+            animation: floatDot var(--f-dur) ease-in-out infinite alternate;
+            opacity: 0;
+        }
+
+        @keyframes floatDot {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            30% {
+                opacity: 0.9;
+            }
+            70% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(calc(var(--f-dist) * -1)) scale(1.3);
+            }
+        }
+
+        /* ───────────── BUTTON ───────────── */
+        .btn-wish {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 50px;
+            background: linear-gradient(135deg, #ffd700, #f0a500);
+            border: none;
+            border-radius: 60px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a0a2e;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn-wish:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(135deg, #ffe44d, #ffb800);
+        }
+
+        .btn-wish:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ───────────── RESPONSIVE ───────────── */
+        @media (max-width: 500px) {
+            .card {
+                padding: 30px 18px 40px;
+                border-radius: 40px;
+            }
+
+            .crown {
+                font-size: 55px;
+            }
+
+            .candle {
+                width: 22px;
+                height: 55px;
+            }
+
+            .candle::before {
+                width: 8px;
+                height: 16px;
+                top: -16px;
+            }
+
+            .candles-row {
+                gap: 12px;
+            }
+        }
+
+        /* ───────────── MUSICAL NOTE FLOATER ───────────── */
+        .note {
+            position: fixed;
+            font-size: 24px;
+            opacity: 0;
+            color: #ffd700;
+            pointer-events: none;
+            z-index: 1;
+            animation: noteRise 5s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .note:nth-child(1) {
+            left: 5%;
+            animation-delay: 0s;
+        }
+        .note:nth-child(2) {
+            left: 20%;
+            animation-delay: 1.2s;
+            font-size: 18px;
+        }
+        .note:nth-child(3) {
+            left: 40%;
+            animation-delay: 2.5s;
+        }
+        .note:nth-child(4) {
+            left: 65%;
+            animation-delay: 0.8s;
+            font-size: 20px;
+        }
+        .note:nth-child(5) {
+            left: 85%;
+            animation-delay: 3.2s;
+        }
+        .note:nth-child(6) {
+            left: 50%;
+            animation-delay: 1.8s;
+            font-size: 16px;
+        }
+        .note:nth-child(7) {
+            left: 75%;
+            animation-delay: 4s;
+        }
+        .note:nth-child(8) {
+            left: 10%;
+            animation-delay: 3.5s;
+            font-size: 22px;
+        }
+
+        @keyframes noteRise {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+            }
+            20% {
+                opacity: 0.7;
+            }
+            80% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════ STARS (CSS) ═══════ -->
+    <div class="stars" id="stars"></div>
+
+    <!-- ═══════ SPARKLE DOTS ═══════ -->
+    <div class="sparkle-dots" id="sparkleDots"></div>
+
+    <!-- ═══════ MUSICAL NOTES ═══════ -->
+    <div class="note">♫</div>
+    <div class="note">♪</div>
+    <div class="note">♫</div>
+    <div class="note">♪</div>
+    <div class="note">♩</div>
+    <div class="note">♫</div>
+    <div class="note">♪</div>
+    <div class="note">♩</div>
+
+    <!-- ═══════ CONFETTI CANVAS ═══════ -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ═══════ MAIN CARD ═══════ -->
+    <div class="card">
+
+        <!-- Crown -->
+        <span class="crown">👑</span>
+
+        <!-- Title -->
+        <h1 class="title">ShadowQueen</h1>
+        <p class="subtitle">✨ Happy Birthday ✨</p>
+
+        <!-- Divider -->
+        <div class="divider">
+            <span class="divider-line"></span>
+            <span class="divider-icon">🌟</span>
+            <span class="divider-line"></span>
+        </div>
+
+        <!-- Candles -->
+        <div class="candles-row">
+            <div class="candle candle-1"></div>
+            <div class="candle candle-2"></div>
+            <div class="candle candle-3"></div>
+            <div class="candle candle-4"></div>
+            <div class="candle candle-5"></div>
+        </div>
+
+        <!-- Wish -->
+        <div class="wish">
+            To the most <strong>magnificent</strong> queen who rules with grace,<br />
+            may your day be filled with <span class="highlight">golden light</span>,<br />
+            endless joy, and all the <strong>magic</strong> you deserve.<br /><br />
+            You are not just a queen — you are <strong>the</strong> Queen,<br />
+            a <span class="highlight">ShadowQueen</span> who turns darkness into <strong>stars</strong>.<br /><br />
+            May this year bring you <strong>victory</strong>, <strong>love</strong>, and<br />
+            a thousand beautiful <span class="highlight">surprises</span>.<br /><br />
+            <em>Happy Birthday, Your Majesty. 👑✨</em>
+        </div>
+
+        <!-- Signature -->
+        <div class="signature">— With Love & Admiration</div>
+
+        <!-- Button -->
+        <button class="btn-wish" onclick="triggerConfetti()">🎉 Celebrate! 🎉</button>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         JAVASCRIPT
+         ══════════════════════════════════════════ -->
+    <script>
+        // ──────────── STARS GENERATOR ────────────
+        (function generateStars() {
+            const container = document.getElementById('stars');
+            const count = 280;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 4 + 1.5;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--dur', (Math.random() * 3 + 2).toFixed(2) + 's');
+                star.style.animationDelay = (Math.random() * 5).toFixed(2) + 's';
+                container.appendChild(star);
+            }
+        })();
+
+        // ──────────── SPARKLE DOTS GENERATOR ────────────
+        (function generateSparkleDots() {
+            const container = document.getElementById('sparkleDots');
+            const count = 35;
+            const colors = ['#ffd700', '#c084fc', '#ff6b6b', '#6bcbff', '#ff9a9e', '#fff'];
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'sparkle-dot';
+                dot.style.left = Math.random() * 100 + '%';
+                dot.style.top = Math.random() * 100 + '%';
+                dot.style.setProperty('--f-dur', (Math.random() * 5 + 4).toFixed(2) + 's');
+                dot.style.setProperty('--f-dist', (Math.random() * 250 + 150).toFixed(2) + 'px');
+                dot.style.animationDelay = (Math.random() * 8).toFixed(2) + 's';
+                dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(dot);
+            }
+        })();
+
+        // ──────────── CONFETTI ────────────
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let W, H;
+
+        function resizeCanvas() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const pieces = [];
+        const colors = ['#ffd700', '#c084fc', '#ff6b6b', '#6bcbff', '#ff9a9e', '#50fa7b', '#ffb8e0', '#ffaa33'];
+
+        function randomBetween(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        class ConfettiPiece {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial) {
+                this.x = randomBetween(0, W);
+                this.y = initial ? randomBetween(-H, 0) : randomBetween(-H * 0.5, -20);
+                this.w = randomBetween(5, 14);
+                this.h = randomBetween(5, 14);
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.vx = randomBetween(-2, 2);
+                this.vy = randomBetween(1.5, 5);
+                this.rotation = randomBetween(0, 360);
+                this.rotSpeed = randomBetween(-8, 8);
+                this.opacity = 1;
+                this.decay = randomBetween(0.001, 0.006);
+                this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+            }
+
+            update() {
+                this.x += this.vx + Math.sin(this.y * 0.02) * 0.3;
+                this.y += this.vy;
+                this.vy += 0.04;
+                this.rotation += this.rotSpeed;
+                this.opacity -= this.decay;
+                if (this.opacity <= 0 || this.y > H + 20) {
+                    this.reset(false);
+                }
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(this.opacity, 0);
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 8;
+                if (this.shape === 'rect') {
+                    ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.w / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // Pre-populate
+        for (let i = 0; i < 120; i++) {
+            pieces.push(new ConfettiPiece());
+        }
+
+        let confettiRunning = false;
+        let confettiRAF = null;
+        let confettiStartTime = 0;
+
+        function animateConfetti() {
+            if (!confettiRunning) return;
+            ctx.clearRect(0, 0, W, H);
+            for (const p of pieces) {
+                p.update();
+                p.draw(ctx);
+            }
+            // Auto-stop after 8 seconds
+            if (Date.now() - confettiStartTime > 8000) {
+                confettiRunning = false;
+                cancelAnimationFrame(confettiRAF);
+                ctx.clearRect(0, 0, W, H);
+                return;
+            }
+            confettiRAF = requestAnimationFrame(animateConfetti);
+        }
+
+        function triggerConfetti() {
+            // Reset all pieces to top
+            for (const p of pieces) {
+                p.x = randomBetween(0, W);
+                p.y = randomBetween(-H * 0.5, -20);
+                p.vy = randomBetween(2, 6);
+                p.opacity = 1;
+                p.vx = randomBetween(-2.5, 2.5);
+            }
+            confettiRunning = true;
+            confettiStartTime = Date.now();
+            if (confettiRAF) cancelAnimationFrame(confettiRAF);
+            animateConfetti();
+
+            // Also play a little visual burst on the button
+            const btn = document.querySelector('.btn-wish');
+            btn.textContent = '🎉 HAPPY BIRTHDAY! 🎉';
+            btn.style.transform = 'scale(1.08)';
+            setTimeout(() => {
+                btn.textContent = '🎉 Celebrate! 🎉';
+                btn.style.transform = '';
+            }, 2000);
+        }
+
+        // ──────────── Start a gentle confetti flow after 1s ────────────
+        setTimeout(() => {
+            triggerConfetti();
+        }, 600);
+
+        // ──────────── Re-trigger on click anywhere on card (optional extra) ────────────
+        document.querySelector('.card').addEventListener('dblclick', triggerConfetti);
+    </script>
+
+</body>
+</html>
